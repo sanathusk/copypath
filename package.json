@@ -1,0 +1,21 @@
+{
+  "name": "copypath",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "bunx --bun @biomejs/biome check",
+    "check:fix": "bunx --bun @biomejs/biome check --write",
+    "apply": ""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.12",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "commander": "^14.0.3"
+  }
+}
