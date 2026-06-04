@@ -1,21 +1,27 @@
 {
-  "name": "copypath",
-  "module": "index.ts",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "check": "bunx --bun @biomejs/biome check",
-    "check:fix": "bunx --bun @biomejs/biome check --write",
-    "apply": ""
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.4.12",
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "commander": "^14.0.3"
-  }
+	"name": "copypath",
+	"version": "1.0.0",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"check": "bunx --bun @biomejs/biome check",
+		"check:fix": "bunx --bun @biomejs/biome check --write",
+		"clean": "rm -rf dist && mkdir -p dist",
+		"start": "bun run src/index.ts",
+		"apply": "bun clean && bun run build && mkdir -p ~/.local/bin && cp dist/copypath ~/.local/bin/",
+		"build": "bun build ./src/index.ts --compile --minify --outfile dist/copypath",
+		"test": "bun test"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.12",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"commander": "^14.0.3",
+		"zod": "^4.4.3"
+	}
 }

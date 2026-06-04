@@ -1,4 +1,7 @@
+import { copypathCommand } from "./commands/copypath-command";
+
 function main() {
-	console.log("Hello via Bun!");
+  copypathCommand.parse(process.argv);
 }
+
 main();
